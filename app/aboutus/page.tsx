@@ -113,7 +113,7 @@ function AboutUs() {
                         </div>
                     </div>
 
-                    <div className="meet-management">
+                    {/* <div className="meet-management">
                         <div className="shield-mark">
                             Meet Our Management
                         </div>
@@ -133,7 +133,7 @@ function AboutUs() {
                                 </div>
                             ))}
                         </div>
-                    </div>
+                    </div> */}
 
                     <div className="our-brands">
                         <div className="shield-mark">
