@@ -5,6 +5,7 @@ export interface Product {
     description: string;
     icon: string;
     image: string;
+    images?: string[];
     variants: {
         material: string;
         type: string;
@@ -20,6 +21,11 @@ export const productList: Product[] = [
         description: "Sterile, single-use models in latex and nitrile.",
         icon: "bi bi-pen",
         image: "/surgical.jpg",
+        images: [
+            "/surgical.jpg",
+            "/surgical-2.jpg",
+            "/surgical-3.jpg"
+        ],
         variants: [
             {
                 material: "Natural Rubber Latex",
@@ -45,6 +51,11 @@ export const productList: Product[] = [
         description: "Extra-length latex options for obstetrics and gynaecology.",
         icon: "bi bi-gender-female",
         image: "/Gynecological-gloves.jpg",
+        images: [
+            "/Gynecological-gloves.jpg",
+            "/Gynecological-gloves-2.jpg",
+            "/Gynecological-gloves-3.jpg"
+        ],
         variants: [
             {
                 material: "Natural Rubber Latex",
@@ -70,6 +81,11 @@ export const productList: Product[] = [
         description: "Brown latex gloves for specialised surgical applications.",
         icon: "bi bi-universal-access",
         image: "/brown.png",
+        images: [
+            "/brown.png",
+            "/brown-2.png",
+            "/brown-3.png"
+        ],
         variants: [
             {
                 material: "Natural Rubber Latex",
@@ -85,6 +101,11 @@ export const productList: Product[] = [
         description: "Latex and nitrile options for clinical examinations.",
         icon: "bi bi-plus-square",
         image: "/examination.jpg",
+        images: [
+            "/examination.jpg",
+            "/examination-2.jpg",
+            "/examination-3.jpg"
+        ],
         variants: [
             {
                 material: "Natural Rubber Latex",

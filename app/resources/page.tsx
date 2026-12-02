@@ -10,31 +10,32 @@ const galleryImages = [
         alt: "Microscopic virus research",
     },
     {
-        src: "/resources2.jpeg",
+        src: "/gallery.webp",
         alt: "Medical equipment and stethoscope",
     },
     {
-        src: "/resources3.jpeg",
+        src: "/gallery6.webp",
         alt: "Glove manufacturing process",
     },
     {
-        src: "/resources4.jpeg",
+        src: "/gallery2.webp",
         alt: "Medical bottles and healthcare supplies",
     },
+  
     {
+        src: "/gallery5.webp",
+        alt: "Manufacturing facility interior",
+    },
+    {
+        src: "/gallery4.webp",
+        alt: "Medical glove quality testing",
+    },
+      {
         src: "/resources5.jpeg",
         alt: "Modern hospital room",
     },
     {
-        src: "/resources6.jpeg",
-        alt: "Manufacturing facility interior",
-    },
-    {
-        src: "/resources7.jpeg",
-        alt: "Medical glove quality testing",
-    },
-    {
-        src: "/resources8.jpeg",
+        src: "/gallery3.webp",
         alt: "Factory production line",
     },
 ];

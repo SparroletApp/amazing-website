@@ -43,7 +43,7 @@ function SustainableGrowth() {
 
                         <div className="col-lg-6 col-md-6 col-12">
                             <div className="sustainable-img">
-                                <img src="/building.jpg" />
+                                <img src="/building.webp" />
                                 <div className="free-card">
                                     <h2>15+</h2>
                                     <h4>Years of Experience</h4>

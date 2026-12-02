@@ -117,12 +117,17 @@
     border-radius: 50%;
     background: #0a2e39;
     color: #ffffff;
+     display: flex;
+     justify-content: center;
+     align-items: center;
     font-size: 28px;
     cursor: pointer;
 }
 
 .enquiry-modal-close:hover {
-    background: #421ddb;
+    background: white;
+    color: #006477;
+   
 }
 
 

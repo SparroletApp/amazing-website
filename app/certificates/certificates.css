@@ -5,7 +5,7 @@
 .aboutes-headers {
     color: #fff;
     background-color: #0a2e39;
-    background-image: linear-gradient(to right, #0a2e39 10% 56%, #0a2e39e6 60%, #0a2e3973 74%, #0a2e391a 100%), url(/bluish.jpg);
+    background-image: linear-gradient(to right, #0a2e39 10% 56%, #0a2e39e6 60%, #0a2e3973 74%, #0a2e391a 100%), url(/bluish.webp);
     background-position: center, 100%;
     background-repeat: no-repeat;
     background-size: 100% 100%, 46% 100%;
@@ -59,7 +59,7 @@
 }
 
 .certificates .container {
-    padding: 40px 0px;
+    padding: 40px 15px;
 }
 
 .certificate-card {
