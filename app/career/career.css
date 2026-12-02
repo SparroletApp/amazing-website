@@ -9,7 +9,7 @@
     isolation: isolate;
     overflow: hidden;
 
-    padding: 65px 20px 75px;
+    padding: 65px 0px;
 
     color: #ffffff;
     text-align: center;
@@ -24,12 +24,12 @@
     content: "";
     position: absolute;
 
+    width: 758px;
+    height: 625px;
+    position: absolute;
     top: -100px;
-    right: -20px;
-    width: 688px;
-    height: 567px;
 
-    background-image: url("/career.jpg");
+    background-image: url("/career.webp");
     background-repeat: no-repeat;
     background-size: contain;
     background-position: center;
@@ -99,7 +99,7 @@
 .career-container {
     width: 100%;
     margin: 0 auto;
-    padding: 65px 0px;
+    padding: 65px 10px;
 }
 
 
@@ -619,7 +619,7 @@
     transition: all 0.25s ease;
 }
 
-.about-career-header .container{
+.about-career-header .container {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -719,18 +719,18 @@
         padding: 3px 9px;
     }
 
-    .career-job-details i{
+    .career-job-details i {
         font-size: 11px;
     }
 
     .career-description {
 
-    font-size: 13px;
-}
+        font-size: 13px;
+    }
 
-.career-apply-button{
-    width: 100%;
-}
+    .career-apply-button {
+        width: 100%;
+    }
 
     .career-job-details span {
         font-size: 11px;

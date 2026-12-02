@@ -122,7 +122,7 @@ function Products() {
                 </div>
 
                 <div className="products-hero-image">
-                    <img src="/product-gloves.jpg" alt="Medical surgical gloves" />
+                    <img src="/product-gloves.webp" alt="Medical surgical gloves" />
                 </div>
             </div>
 

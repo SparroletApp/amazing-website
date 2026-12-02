@@ -6,14 +6,10 @@ import "./aboutus.css";
 function AboutUs() {
 
     const managementData = [
+       
         {
-            image: "/director.png",
-            name: "REJI GEORGE",
-            desc: "Director",
-        },
-        {
-            image: "/bejoy.png",
-            name: "BEJOY MATHEW",
+            image: "/manager.webp",
+            name: "management-card",
             desc: "Director & GM",
         },
     ];
@@ -52,7 +48,7 @@ function AboutUs() {
                         <div className="row">
                             <div className="col-lg-6 col-md-6 col-12">
                                 <div className="img-about-first">
-                                    <img src="/about-first.png"></img>
+                                    <img src="/about-first.webp"></img>
                                 </div>
                             </div>
                             <div className="col-lg-6 col-md-6 col-12 about-column">
@@ -111,7 +107,7 @@ function AboutUs() {
 
                             <div className="col-lg-4 col-md-5 col-12">
                                 <div className="manager-img">
-                                    <img src="/manager.png"></img>
+                                    <img src="/manager.webp"></img>
                                 </div>
                             </div>
                         </div>

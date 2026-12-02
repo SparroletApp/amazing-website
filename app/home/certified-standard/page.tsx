@@ -29,7 +29,7 @@ function CertifiedStandard() {
 
                         <div className="standard-card standard-card-lab">
                             <img
-                                src="/tube.jpg"
+                                src="/tube.webp"
                                 alt="Laboratory equipment and chemical testing"
                             />
                         </div>
@@ -37,7 +37,7 @@ function CertifiedStandard() {
 
                     <article className="standard-card standard-card-rate">
                         <img
-                            src="/blue.jpg"
+                            src="/blue.webp"
                             alt="Quality expert wearing protective equipment"
                         />
 
@@ -57,7 +57,7 @@ function CertifiedStandard() {
                     <div className="certified-standard-column certified-standard-column-right">
                         <div className="standard-card standard-card-research">
                             <img
-                                src="/lab.jpg"
+                                src="/lab.webp"
                                 alt="Scientist performing laboratory research"
                             />
                         </div>

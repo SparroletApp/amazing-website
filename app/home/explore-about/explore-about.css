@@ -61,6 +61,10 @@
     border: none;
 }
 
+.explore-about .row {
+    padding: 0px 3px;
+}
+
 @media(max-width:960px) {
     .explore-about .row {
         display: flex;

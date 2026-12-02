@@ -107,7 +107,7 @@ function Quality() {
             title: "Advanced Sterilization for Product Safety",
             description:
                 "State-of-the-art PLC-controlled ETO sterilization plants with a double-door system are validated to ISO 11135 requirements. Each process cycle is monitored using biological indicators, and air-wash cycles help reduce residual ethylene oxide on gloves. Selected packaging materials are suitable for ETO sterilization and help maintain sterility during transit and storage throughout the product's shelf life. Sterilized gloves are tested in the in-house microbiological laboratory. Through Gamma Tech India Private Limited, Kanam also has access to in-house gamma sterilization.",
-            image: "/sterilization.jpg",
+            image: "/sterilization.webp",
             imageAlt: "Medical product sterilization facility",
             imagePosition: "left",
         },
@@ -210,7 +210,7 @@ function Quality() {
 
                     <div className="quality-hero-image">
                         <img
-                            src="/doctor.jpg"
+                            src="/doctor.webp"
                             alt="Medical glove quality control"
                         />
 

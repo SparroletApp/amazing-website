@@ -46,7 +46,7 @@
             rgba(6, 47, 57, 0.35),
             transparent 65%
         ),
-        url("/resources.jpg");
+        url("/resources.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

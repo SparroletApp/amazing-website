@@ -25,7 +25,7 @@
     width: 58%;
     height: 100%;
 
-    background-image: url("/nurse.jpg");
+    background-image: url("/nurse.webp");
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center right;
@@ -53,7 +53,7 @@
 .about-header .container {
     position: relative;
     z-index: 1;
-    padding: 10px 0px;
+    padding: 10px 10px;
 }
 
 .about-hero-content {
@@ -229,12 +229,18 @@
 
 .management-img {
     height: 200px;
+    width: 200px;
+    border-radius: 50%;
 }
 
 .management-img img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .management-card {
@@ -353,6 +359,7 @@
 
     .management-img {
         height: 120px;
+        width: 120px;
     }
 
     .management-info h3 {

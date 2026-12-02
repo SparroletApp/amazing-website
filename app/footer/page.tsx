@@ -48,7 +48,7 @@ function Footer() {
                 <div className="footer-main">
                     <div className="footer-column footer-company">
                         <Link href="/" className="footer-brand">
-                          <img src="/white-logo.png"></img>
+                            <img src="/white-logo.png"></img>
                         </Link>
 
                         <p className="footer-company-description">
@@ -77,7 +77,7 @@ function Footer() {
                             </a>
 
                             <a
-                               href="https://www.instagram.com/amazing_rubber_products/"
+                                href="https://www.instagram.com/amazing_rubber_products/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="Instagram"
@@ -219,10 +219,14 @@ function Footer() {
 
 
                 <div className="footer-bottom">
-                    <p className="footer-copyright">
-    © <CurrentYear /> Amazing Rubber Products Pvt. Ltd.
-    All rights reserved.
-</p>
+                    <a
+                        href="https://rayloop.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="footer-copyright"
+                    >
+                        © 2026 All Rights Reserved. Designed & Developed by Rayloop
+                    </a>
 
                     <div className="footer-bottom-center">
                         <span>

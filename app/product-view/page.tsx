@@ -1,13 +1,16 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import "./product-view.css"
+import "./product-view.css";
 import { Product } from "../products/product-list";
 
 function ProductView() {
     const router = useRouter();
+
     const [product, setProduct] = useState<Product | null>(null);
+    const [activeImage, setActiveImage] = useState(0);
 
     useEffect(() => {
         const savedProduct = sessionStorage.getItem("selected_product");
@@ -33,6 +36,24 @@ function ProductView() {
         );
     }
 
+    // Always return a string array, even if images is undefined
+    const productImages: string[] =
+        product.images && product.images.length > 0
+            ? product.images
+            : [product.image];
+
+    const nextImage = () => {
+        setActiveImage((prev) =>
+            (prev + 1) % productImages.length
+        );
+    };
+
+    const previousImage = () => {
+        setActiveImage((prev) =>
+            (prev - 1 + productImages.length) % productImages.length
+        );
+    };
+
     return (
         <section className="product-view">
             <div className="container">
@@ -57,7 +78,6 @@ function ProductView() {
 
                     <span>{product.title}</span>
                 </div>
-
                 <button
                     type="button"
                     className="product-view-back"
@@ -68,19 +88,63 @@ function ProductView() {
                 </button>
 
                 <div className="product-view-layout">
+
                     <div className="product-view-image-panel">
+
                         <span className="product-view-image-label">
                             <i className="bi bi-patch-check-fill"></i>
                             PRODUCT OVERVIEW
                         </span>
 
                         <div className="product-view-image">
-                            <img
-                                src={product.image}
-                                alt={product.title}
-                            />
-                        </div>
 
+                            <img
+                                key={productImages[activeImage]}
+                                src={productImages[activeImage]}
+                                alt={`${product.title} - Image ${activeImage + 1}`}
+                            />
+                            {productImages.length > 1 && (
+                                <>
+                                    <button
+                                        type="button"
+                                        className="product-image-arrow product-image-prev"
+                                        onClick={previousImage}
+                                        aria-label="Previous image"
+                                    >
+                                        <i className="bi bi-chevron-left"></i>
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        className="product-image-arrow product-image-next"
+                                        onClick={nextImage}
+                                        aria-label="Next image"
+                                    >
+                                        <i className="bi bi-chevron-right"></i>
+                                    </button>
+                                </>
+                            )}
+                        </div>
+                        {productImages.length > 1 && (
+                            <div className="product-image-dots">
+                                {productImages.map((_, index) => (
+                                    <button
+                                        key={index}
+                                        type="button"
+                                        className={`product-image-dot ${
+                                            activeImage === index ? "active" : ""
+                                        }`}
+                                        onClick={() => setActiveImage(index)}
+                                        aria-label={`View image ${index + 1}`}
+                                        aria-current={
+                                            activeImage === index
+                                                ? "true"
+                                                : undefined
+                                        }
+                                    />
+                                ))}
+                            </div>
+                        )}
                         <div className="product-view-image-footer">
                             <i className="bi bi-shield-check"></i>
                             <span>
@@ -88,8 +152,8 @@ function ProductView() {
                             </span>
                         </div>
                     </div>
-
                     <div className="product-view-information">
+
                         <span className="product-view-eyebrow">
                             MEDICAL GLOVE COLLECTION
                         </span>
@@ -99,10 +163,11 @@ function ProductView() {
                         <p className="product-view-description">
                             {product.description}
                         </p>
-
                         <div className="product-view-highlights">
+
                             <div className="product-view-highlight">
                                 <i className="bi bi-layers"></i>
+
                                 <div>
                                     <span>Available Variants</span>
                                     <strong>
@@ -113,6 +178,7 @@ function ProductView() {
 
                             <div className="product-view-highlight">
                                 <i className="bi bi-box-seam"></i>
+
                                 <div>
                                     <span>Package Options</span>
                                     <strong>
@@ -120,14 +186,15 @@ function ProductView() {
                                     </strong>
                                 </div>
                             </div>
+
                         </div>
 
                         <div className="product-view-divider"></div>
-
                         <h2>Product Specifications</h2>
 
                         <div className="product-view-table-wrapper">
                             <table className="product-view-table">
+
                                 <thead>
                                     <tr>
                                         <th>Material</th>
@@ -137,47 +204,51 @@ function ProductView() {
                                 </thead>
 
                                 <tbody>
-                                    {product.variants.map(
-                                        (variant, index) => (
-                                            <tr key={`${variant.material}-${variant.type}-${index}`}>
-                                                <td>
-                                                    {variant.material}
-                                                </td>
-                                                <td>
-                                                    <span className="product-view-type">
-                                                        {variant.type}
-                                                    </span>
-                                                </td>
-                                                <td>{variant.sizes}</td>
-                                            </tr>
-                                        )
-                                    )}
+                                    {product.variants.map((variant, index) => (
+                                        <tr
+                                            key={`${variant.material}-${variant.type}-${index}`}
+                                        >
+                                            <td>
+                                                {variant.material}
+                                            </td>
+
+                                            <td>
+                                                <span className="product-view-type">
+                                                    {variant.type}
+                                                </span>
+                                            </td>
+
+                                            <td>
+                                                {variant.sizes}
+                                            </td>
+                                        </tr>
+                                    ))}
                                 </tbody>
+
                             </table>
                         </div>
-
                         <div className="product-view-packaging">
+
                             <h2>
                                 <i className="bi bi-box-seam"></i>
                                 Packaging Options
                             </h2>
 
                             <div className="product-view-package-list">
-                                {product.packageOptions.map(
-                                    (option, index) => (
-                                        <div
-                                            className="product-view-package"
-                                            key={index}
-                                        >
-                                            <i className="bi bi-check-circle-fill"></i>
-                                            <span>{option}</span>
-                                        </div>
-                                    )
-                                )}
+                                {product.packageOptions.map((option, index) => (
+                                    <div
+                                        className="product-view-package"
+                                        key={index}
+                                    >
+                                        <i className="bi bi-check-circle-fill"></i>
+                                        <span>{option}</span>
+                                    </div>
+                                ))}
                             </div>
-                        </div>
 
+                        </div>
                         <div className="product-view-actions">
+
                             <button
                                 type="button"
                                 className="product-view-contact-button"
@@ -194,7 +265,9 @@ function ProductView() {
                             >
                                 Explore More Products
                             </button>
+
                         </div>
+
                     </div>
                 </div>
             </div>
