@@ -645,6 +645,7 @@ padding: 2px 5px;
 .products-packaging {
     display: flex;
     align-items: center;
+    overflow: hidden;
     justify-content: space-between;
     gap: 25px;
     margin-top: 40px;

@@ -21,10 +21,13 @@ export const productList: Product[] = [
         description: "Sterile, single-use models in latex and nitrile.",
         icon: "bi bi-pen",
         image: "/surgical.jpg",
-        images: [
-            "/surgical.jpg",
-            "/surgical-2.jpg",
-            "/surgical-3.jpg"
+          images: [
+            "/product1.jpg",
+            "/product2.jpg",
+            "/product3.jpg",
+            "/product4.jpg",
+            "/product5.jpg",
+            "/product6.jpg"
         ],
         variants: [
             {
@@ -51,11 +54,11 @@ export const productList: Product[] = [
         description: "Extra-length latex options for obstetrics and gynaecology.",
         icon: "bi bi-gender-female",
         image: "/Gynecological-gloves.jpg",
-        images: [
-            "/Gynecological-gloves.jpg",
-            "/Gynecological-gloves-2.jpg",
-            "/Gynecological-gloves-3.jpg"
-        ],
+        // images: [
+        //     "/Gynecological-gloves.jpg",
+        //     "/Gynecological-gloves-2.jpg",
+        //     "/Gynecological-gloves-3.jpg"
+        // ],
         variants: [
             {
                 material: "Natural Rubber Latex",
@@ -81,11 +84,14 @@ export const productList: Product[] = [
         description: "Brown latex gloves for specialised surgical applications.",
         icon: "bi bi-universal-access",
         image: "/brown.png",
-        images: [
-            "/brown.png",
-            "/brown-2.png",
-            "/brown-3.png"
-        ],
+        // images: [
+        //     "/product1.jpg",
+        //     "/product2.jpg",
+        //     "/product3.jpg",
+        //     "/product4.jpg",
+        //     "/product5.jpg",
+        //     "/product6.jpg"
+        // ],
         variants: [
             {
                 material: "Natural Rubber Latex",
@@ -101,11 +107,11 @@ export const productList: Product[] = [
         description: "Latex and nitrile options for clinical examinations.",
         icon: "bi bi-plus-square",
         image: "/examination.jpg",
-        images: [
-            "/examination.jpg",
-            "/examination-2.jpg",
-            "/examination-3.jpg"
-        ],
+        // images: [
+        //     "/examination.jpg",
+        //     "/examination-2.jpg",
+        //     "/examination-3.jpg"
+        // ],
         variants: [
             {
                 material: "Natural Rubber Latex",

@@ -36,11 +36,17 @@ function ProductView() {
         );
     }
 
-    // Always return a string array, even if images is undefined
-    const productImages: string[] =
-        product.images && product.images.length > 0
-            ? product.images
-            : [product.image];
+const productImages: string[] = Array.from(
+    new Set(
+        [
+            product.image,          // Always first
+            ...(product.images ?? []) // Remaining images
+        ].filter(
+            (image): image is string =>
+                typeof image === "string" && image.trim() !== ""
+        )
+    )
+);
 
     const nextImage = () => {
         setActiveImage((prev) =>
@@ -88,7 +94,6 @@ function ProductView() {
                 </button>
 
                 <div className="product-view-layout">
-
                     <div className="product-view-image-panel">
 
                         <span className="product-view-image-label">
@@ -96,61 +101,69 @@ function ProductView() {
                             PRODUCT OVERVIEW
                         </span>
 
-                        <div className="product-view-image">
+                        {/* 1. Main image first */}
+                        {productImages.length > 0 && (
+                            <div className="product-view-image">
+                                <img
+                                    key={productImages[activeImage]}
+                                    src={productImages[activeImage]}
+                                    alt={product.title}
+                                />
 
-                            <img
-                                key={productImages[activeImage]}
-                                src={productImages[activeImage]}
-                                alt={`${product.title} - Image ${activeImage + 1}`}
-                            />
-                            {productImages.length > 1 && (
-                                <>
-                                    <button
-                                        type="button"
-                                        className="product-image-arrow product-image-prev"
-                                        onClick={previousImage}
-                                        aria-label="Previous image"
-                                    >
-                                        <i className="bi bi-chevron-left"></i>
-                                    </button>
+                                {productImages.length > 1 && (
+                                    <>
+                                        <button
+                                            type="button"
+                                            className="product-image-arrow product-image-prev"
+                                            onClick={previousImage}
+                                            aria-label="Previous image"
+                                        >
+                                            <i className="bi bi-chevron-left"></i>
+                                        </button>
 
-                                    <button
-                                        type="button"
-                                        className="product-image-arrow product-image-next"
-                                        onClick={nextImage}
-                                        aria-label="Next image"
-                                    >
-                                        <i className="bi bi-chevron-right"></i>
-                                    </button>
-                                </>
-                            )}
-                        </div>
+                                        <button
+                                            type="button"
+                                            className="product-image-arrow product-image-next"
+                                            onClick={nextImage}
+                                            aria-label="Next image"
+                                        >
+                                            <i className="bi bi-chevron-right"></i>
+                                        </button>
+                                    </>
+                                )}
+                            </div>
+                        )}
+
+                        {/* 2. Image thumbnails immediately below main image */}
                         {productImages.length > 1 && (
                             <div className="product-image-dots">
-                                {productImages.map((_, index) => (
+                                {productImages.map((image, index) => (
                                     <button
                                         key={index}
                                         type="button"
-                                        className={`product-image-dot ${
-                                            activeImage === index ? "active" : ""
-                                        }`}
+                                        className={`product-image-dot ${activeImage === index ? "active" : ""
+                                            }`}
                                         onClick={() => setActiveImage(index)}
                                         aria-label={`View image ${index + 1}`}
-                                        aria-current={
-                                            activeImage === index
-                                                ? "true"
-                                                : undefined
-                                        }
                                     />
                                 ))}
                             </div>
                         )}
+
+                        {/* 3. No image */}
+                        {productImages.length === 0 && (
+                            <div className="product-view-no-image">
+                                <i className="bi bi-image"></i>
+                                <p>No product image available</p>
+                            </div>
+                        )}
+
+                        {/* 4. Footer */}
                         <div className="product-view-image-footer">
                             <i className="bi bi-shield-check"></i>
-                            <span>
-                                Quality-focused medical glove manufacturing
-                            </span>
+                            <span>Quality-focused medical glove manufacturing</span>
                         </div>
+
                     </div>
                     <div className="product-view-information">
 

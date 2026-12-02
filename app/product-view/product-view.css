@@ -188,6 +188,28 @@
     background: #064e45;
 }
 
+.product-view-no-image {
+    width: 100%;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #f5f8f7;
+    border-radius: 12px;
+    color: #8a9b96;
+}
+
+.product-view-no-image i {
+    font-size: 55px;
+    margin-bottom: 12px;
+}
+
+.product-view-no-image p {
+    font-size: 14px;
+    margin: 0;
+}
+
 .product-image-dot:hover {
     background: #064e45;
 }
