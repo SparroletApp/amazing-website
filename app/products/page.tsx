@@ -116,7 +116,7 @@ function Products() {
                                 <span>SAFE N CARE</span>
                             </div>
 
-                           
+
                         </div>
                     </div>
                 </div>
@@ -160,8 +160,8 @@ function Products() {
                                     type="button"
                                     key={category}
                                     className={`products-category-button ${activeCategory === category
-                                            ? "active"
-                                            : ""
+                                        ? "active"
+                                        : ""
                                         }`}
                                     onClick={() =>
                                         setActiveCategory(category)
@@ -233,21 +233,30 @@ function Products() {
                                     <article
                                         className={`products-card ${style.color}`}
                                         key={product.id}
+                                        onClick={() => handleViewProduct(product)}
+                                        role="button"
+                                        tabIndex={0}
+                                        onKeyDown={(e) => {
+                                            if (e.key === "Enter" || e.key === " ") {
+                                                e.preventDefault();
+                                                handleViewProduct(product);
+                                            }
+                                        }}
                                     >
-                                    
-                                        
-                                            <span className="products-card-label">
-                                                {style.label}
-                                            </span>
 
-                                            <span className="products-card-number">
-                                                Cat. 0{product.id}
-                                            </span>
-                                              
+
+                                        <span className="products-card-label">
+                                            {style.label}
+                                        </span>
+
+                                        <span className="products-card-number">
+                                            Cat. 0{product.id}
+                                        </span>
+
 
                                         <div className="products-card-visual">
-                                        
-<img src={product.image}></img>
+
+                                            <img src={product.image}></img>
 
                                         </div>
 
@@ -292,9 +301,16 @@ function Products() {
                                             <button
                                                 type="button"
                                                 className="products-card-button"
-                                                onClick={() =>
-                                                    handleViewProduct(product)
-                                                }
+                                                onClick={() => {
+                                                    console.log("PRODUCT CLICKED:", product.id, product.title);
+
+                                                    sessionStorage.setItem(
+                                                        "selected_product",
+                                                        JSON.stringify(product)
+                                                    );
+
+                                                    window.location.href = "/product-view";
+                                                }}
                                             >
                                                 View Variations & Details
                                                 <i className="bi bi-arrow-right"></i>
