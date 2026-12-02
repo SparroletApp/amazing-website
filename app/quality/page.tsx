@@ -85,7 +85,7 @@ function Quality() {
             title: "Quality Control at Every Stage",
             description:
                 "In addition to standard airtight and watertight tests, every batch undergoes rigorous quality inspections to ensure reliability and consistency. Our quality control process includes visual inspection, AQL testing, laboratory evaluations, and microbiological assessments to help ensure that our gloves meet the required quality standards.",
-            image: "/quality.jpg",
+            image: "/quality.webp",
             imageAlt: "Quality inspection of medical gloves",
             imagePosition: "left",
         },
@@ -96,7 +96,7 @@ function Quality() {
             title: "Precision in Every Step of Manufacturing",
             description:
                 "Our manufacturing process combines precision, consistency, and stringent quality practices to deliver dependable medical gloves. From production to final inspection, each stage is carefully managed to maintain product quality and meet the requirements of our customers.",
-            image: "/manufacture.jpg",
+            image: "/manufacture.webp",
             imageAlt: "Medical glove manufacturing facility",
             imagePosition: "right",
         },
@@ -118,7 +118,7 @@ function Quality() {
             title: "Protective Packaging, Exceptional Care",
             description:
                 "Every product is carefully packed to help preserve its quality during handling, storage, and transportation. Clear product identification and organized packaging support efficient inventory management and ensure that our gloves are prepared for safe and reliable delivery.",
-            image: "/packaging.jpg",
+            image: "/packaging.png",
             imageAlt: "Protective packaging for medical gloves",
             imagePosition: "right",
         },
@@ -129,7 +129,7 @@ function Quality() {
             title: "Warehousing with Confidence",
             description:
                 "We have a spacious warehouse with the capacity to store over 2 million pairs of gloves. The warehouse undergoes regular pest control and fumigation to maintain a pest-free environment. Master cartons are sealed with color-coded tapes, with each color representing a specific glove size for quick identification. Quality-assured gloves are then loaded into containers and shipped to destinations worldwide.",
-            image: "https://static.wixstatic.com/media/e390e4_b2db30f18ea44fa58a88b4ddd976c437~mv2.png/v1/fill/w_756,h_521,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/TO%20G%20WEB%203%20%281%29.png",
+            image: "/enhanced.jpg",
             imageAlt: "Warehouse and storage of medical gloves",
             imagePosition: "left",
         },
