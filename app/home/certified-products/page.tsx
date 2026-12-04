@@ -53,8 +53,7 @@ function CertifiedProducts() {
                     <h2>Our Certified Products</h2>
 
                     <p>
-                        From examination gloves to surgical ones, every product in our portfolio is clean,<br/> FDA, and US-ISO certified, fully complying with international safety standards to ensure <br/>safety for healthcare workers, medical staff, and patients during medical tests.
-                    </p>
+Every product in our portfolio ensures high standards of quality, hygiene, and safety, providing<br/> reliable protection for healthcare professionals and patients.</p>
                 </div>
 
                 <div className="row certified-products-grid">

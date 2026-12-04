@@ -51,6 +51,15 @@ function Certifications(){
                         <p>Cleared</p>
                     </div>
                 </div>
+                 <div className="green-card">
+                    <div className="green-card-icon"><i className="bi bi-shield-fill-check"></i>
+                    </div>
+                    <div className="green-card-content">
+                        <h3>CE 0598</h3>
+                        <p>Certified</p>
+                    </div>
+                </div>
+
             </div>
         </>
     )

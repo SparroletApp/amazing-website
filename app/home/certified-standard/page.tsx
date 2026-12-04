@@ -64,8 +64,8 @@ function CertifiedStandard() {
 
                         <article className="standard-card standard-card-deliveries">
                             <div className="standard-card-stat">
-                                <h3>300+</h3>
-                                <span>Deliveries</span>
+                                <h3>1000+</h3>
+                                <span>Customers</span>
                             </div>
 
                             <p className="standard-card-bottom-description">
