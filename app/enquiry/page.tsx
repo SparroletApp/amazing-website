@@ -25,7 +25,7 @@ function Enquiry({ onSuccess }: EnquiryProps) {
             title: "Thank You!",
             text: "Thank you for your enquiry! Our team will contact you soon.",
             confirmButtonText: "Okay",
-            confirmButtonColor: "#421DDB",
+            confirmButtonColor: "#026666",
             timer: 3000,
             timerProgressBar: true,
             showConfirmButton: true,
