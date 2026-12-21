@@ -95,6 +95,67 @@
     margin: 0;
 }
 
+/* Resume Upload */
+
+.career-resume-hint {
+    display: block;
+    margin-top: 8px;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.career-resume-selected {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border: 1px solid #cce5dc;
+    border-radius: 7px;
+    background: #f0f8f4;
+    color: #064e45;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.career-resume-selected i {
+    font-size: 17px;
+}
+
+.career-resume-selected span {
+    color: #777;
+    font-size: 12px;
+}
+
+.career-form input[type="file"] {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    font-size: 9px;
+    cursor: pointer;
+}
+
+.career-form input[type="file"]::file-selector-button {
+padding: 4px 10px;
+    margin-right: 12px;
+    border: none;
+    border-radius: 5px;
+    background: #064e45;
+    color: #fff;
+    cursor: pointer;
+}
+
+.career-form input[type="file"]::file-selector-button:hover {
+    background: #043c35;
+}
+
+.career-form input[type="file"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
 
 .career-container {
     width: 100%;
@@ -483,7 +544,7 @@
     align-items: center;
     gap: 10px;
     width: 100%;
-    height: 47px;
+    height: 37px;
     padding: 0 13px;
     border: 1px solid #DCE6E6;
     border-radius: 7px;
@@ -512,7 +573,7 @@
     outline: none;
     background: transparent;
     color: #0A2E39;
-    font-size: 13px;
+    font-size: 9px;
 }
 
 .career-input-wrapper input::placeholder {

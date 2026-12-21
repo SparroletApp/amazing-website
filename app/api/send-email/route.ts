@@ -1,3 +1,4 @@
+
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
@@ -13,16 +14,16 @@ function escapeHtml(value: string): string {
 
 export async function POST(request: Request) {
     try {
-        const body = await request.json();
+        // Read multipart form data.
+        const body = await request.formData();
 
-        const {
-            fullName,
-            phone,
-            email,
-            experience,
-            message,
-            position,
-        } = body ?? {};
+        const fullName = body.get("fullName");
+        const phone = body.get("phone");
+        const email = body.get("email");
+        const experience = body.get("experience");
+        const message = body.get("message");
+        const position = body.get("position");
+        const resume = body.get("resume");
 
         // Validate required fields.
         if (
@@ -33,10 +34,15 @@ export async function POST(request: Request) {
             !fullName.trim() ||
             !phone.trim() ||
             !email.trim() ||
-            !position.trim()
+            !position.trim() ||
+            !(resume instanceof File) ||
+            resume.size === 0
         ) {
             return NextResponse.json(
-                { message: "Please provide all required details." },
+                {
+                    message:
+                        "Please provide all required details and upload your resume.",
+                },
                 { status: 400 }
             );
         }
@@ -47,6 +53,75 @@ export async function POST(request: Request) {
         if (!emailPattern.test(email.trim())) {
             return NextResponse.json(
                 { message: "Please provide a valid email address." },
+                { status: 400 }
+            );
+        }
+
+        // Validate phone number.
+        const phonePattern = /^[+]?[0-9 ()-]{7,20}$/;
+
+        if (!phonePattern.test(phone.trim())) {
+            return NextResponse.json(
+                { message: "Please provide a valid phone number." },
+                { status: 400 }
+            );
+        }
+
+        // Validate resume file extension and MIME type.
+        const allowedExtensions = [".pdf", ".doc", ".docx"];
+
+        const allowedMimeTypes = [
+            "application/pdf",
+            "application/msword",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        ];
+
+        const extension = resume.name
+            .substring(resume.name.lastIndexOf("."))
+            .toLowerCase();
+
+        if (
+            !allowedExtensions.includes(extension) ||
+            !allowedMimeTypes.includes(resume.type)
+        ) {
+            return NextResponse.json(
+                {
+                    message:
+                        "Only PDF, DOC and DOCX resume files are allowed.",
+                },
+                { status: 400 }
+            );
+        }
+
+        // Maximum file size: 5 MB.
+        const MAX_FILE_SIZE = 5 * 1024 * 1024;
+
+        if (resume.size > MAX_FILE_SIZE) {
+            return NextResponse.json(
+                {
+                    message: "Resume size must not exceed 5 MB.",
+                },
+                { status: 400 }
+            );
+        }
+
+        // Validate optional fields.
+        if (
+            experience !== null &&
+            typeof experience !== "string"
+        ) {
+            return NextResponse.json(
+                { message: "Invalid experience value." },
+                { status: 400 }
+            );
+        }
+
+        if (
+            message !== null &&
+            typeof message !== "string"
+        ) {
+            return NextResponse.json(
+                { message: "Invalid message value." },
                 { status: 400 }
             );
         }
@@ -64,7 +139,10 @@ export async function POST(request: Request) {
             );
 
             return NextResponse.json(
-                { message: "Email service is not configured. Please contact us directly." },
+                {
+                    message:
+                        "Email service is not configured. Please contact us directly.",
+                },
                 { status: 500 }
             );
         }
@@ -73,7 +151,9 @@ export async function POST(request: Request) {
             console.error("Invalid SMTP_PORT. Use 465 or 587.");
 
             return NextResponse.json(
-                { message: "Email service configuration is invalid." },
+                {
+                    message: "Email service configuration is invalid.",
+                },
                 { status: 500 }
             );
         }
@@ -94,6 +174,16 @@ export async function POST(request: Request) {
                 ? message.trim()
                 : "No additional message provided.";
 
+        // Sanitize attachment filename.
+        const safeResumeName = resume.name
+            .replace(/[^a-zA-Z0-9._-]/g, "_")
+            .slice(-150);
+
+        // Convert uploaded resume to Buffer.
+        const resumeBuffer = Buffer.from(
+            await resume.arrayBuffer()
+        );
+
         // Escape values used in HTML.
         const safeName = escapeHtml(applicantName);
         const safePhone = escapeHtml(applicantPhone);
@@ -101,6 +191,7 @@ export async function POST(request: Request) {
         const safePosition = escapeHtml(appliedPosition);
         const safeExperience = escapeHtml(applicantExperience);
         const safeMessage = escapeHtml(applicantMessage);
+        const safeResume = escapeHtml(safeResumeName);
 
         // Configure SMTP.
         const transporter = nodemailer.createTransport({
@@ -116,13 +207,23 @@ export async function POST(request: Request) {
             socketTimeout: 20000,
         });
 
-        // Send application email.
+        // Send application email with resume attachment.
         await transporter.sendMail({
             from: `"Career Applications" <${smtpUser}>`,
             to: recipient,
             replyTo: applicantEmail,
             subject: `New Career Application - ${appliedPosition}`,
 
+            // Attach candidate resume.
+            attachments: [
+                {
+                    filename: safeResumeName,
+                    content: resumeBuffer,
+                    contentType: resume.type,
+                },
+            ],
+
+            // Plain text email.
             text: `
 NEW CAREER APPLICATION
 
@@ -135,6 +236,8 @@ Email Address: ${applicantEmail}
 Phone Number: ${applicantPhone}
 Experience: ${applicantExperience}
 
+Resume: ${safeResumeName}
+
 APPLICANT'S MESSAGE
 
 ${applicantMessage}
@@ -142,6 +245,7 @@ ${applicantMessage}
 This email was generated from your website's career application form.
             `.trim(),
 
+            // HTML email.
             html: `
 <!DOCTYPE html>
 <html lang="en">
@@ -270,11 +374,20 @@ This email was generated from your website's career application form.
                                 </tr>
 
                                 <tr>
-                                    <td style="padding:15px;background-color:#F7FAFB;color:#6A7D84;font-size:13px;">
+                                    <td style="padding:15px;background-color:#F7FAFB;border-bottom:1px solid #E3EAED;color:#6A7D84;font-size:13px;">
                                         Experience
                                     </td>
-                                    <td style="padding:15px;color:#173943;font-size:14px;overflow-wrap:anywhere;">
+                                    <td style="padding:15px;border-bottom:1px solid #E3EAED;color:#173943;font-size:14px;overflow-wrap:anywhere;">
                                         ${safeExperience}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td style="padding:15px;background-color:#F7FAFB;color:#6A7D84;font-size:13px;">
+                                        Resume
+                                    </td>
+                                    <td style="padding:15px;color:#087F8C;font-size:14px;font-weight:bold;overflow-wrap:anywhere;">
+                                        ${safeResume}
                                     </td>
                                 </tr>
 
@@ -299,6 +412,12 @@ This email was generated from your website's career application form.
                                     </td>
                                 </tr>
                             </table>
+
+                            <p style="margin:18px 0 0;color:#61747B;font-size:13px;line-height:1.7;">
+                                <strong>Resume attached:</strong> ${safeResume}
+                                <br />
+                                Please check the attached file to review the candidate's CV.
+                            </p>
 
                         </td>
                     </tr>
@@ -335,16 +454,19 @@ This email was generated from your website's career application form.
 
         return NextResponse.json(
             {
-                message: "Your application has been submitted successfully!",
+                message:
+                    "Your application and resume have been submitted successfully!",
             },
             { status: 200 }
         );
+
     } catch (error) {
         console.error("Career email error:", error);
 
         return NextResponse.json(
             {
-                message: "Unable to send your application. Please try again.",
+                message:
+                    "Unable to send your application. Please try again.",
             },
             { status: 500 }
         );
