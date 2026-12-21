@@ -14,7 +14,7 @@ function Certifications(){
             <div className="green-cards">
                 <div className="green-card">
                     <div className="green-card-icon">
-                        <i className="bi bi-shield-shaded"></i>
+                       <img src="/logo6.png"/>
                     </div>
                     <div className="green-card-content">
                         <h3>CE 2460</h3>
@@ -24,7 +24,7 @@ function Certifications(){
 
                 <div className="green-card">
                     <div className="green-card-icon">
-                        <i className="bi bi-patch-check-fill"></i>
+                        <img src="/logo5.png"/>
                     </div>
                     <div className="green-card-content">
                         <h3>ISO 13485:2016</h3>
@@ -34,7 +34,7 @@ function Certifications(){
 
                 <div className="green-card">
                     <div className="green-card-icon">
-                        <i className="bi bi-check-square-fill"></i>
+                       <img src="/logo4.png"/>
                     </div>
                     <div className="green-card-content">
                         <h3>GMP</h3>
@@ -44,7 +44,7 @@ function Certifications(){
 
                 <div className="green-card">
                     <div className="green-card-icon">
-                        <i className="bi bi-award-fill"></i>
+                      <img src="/logo3.png"/>
                     </div>
                     <div className="green-card-content">
                         <h3>FDA 510(k)</h3>
@@ -52,10 +52,20 @@ function Certifications(){
                     </div>
                 </div>
                  <div className="green-card">
-                    <div className="green-card-icon"><i className="bi bi-shield-fill-check"></i>
+                    <div className="green-card-icon">
+                        <img src="/logo1.png"/>
                     </div>
                     <div className="green-card-content">
                         <h3>CE 0598</h3>
+                        <p>Certified</p>
+                    </div>
+                </div>
+                 <div className="green-card">
+                    <div className="green-card-icon">
+                        <img src="/logo2.png"/>
+                    </div>
+                    <div className="green-card-content">
+                        <h3>BIS</h3>
                         <p>Certified</p>
                     </div>
                 </div>

@@ -13,6 +13,16 @@
     letter-spacing: -0.45px;
 }
 
+.green-card-icon{
+    width: 50px;
+    height: 50px;
+}
+
+.green-card-icon img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
 .certified-standard-heading p {
     max-width: 600px;
     margin: 0 auto;
