@@ -40,7 +40,7 @@ function Certificates() {
         },
         {
             icon: "bi-award-fill",
-            title: "US-FDA 510(k) Cleared",
+            title: "US-FDA 510(k)",
             description:
                 "Cleared by the United States Food and Drug Administration for medical diagnostic and surgical applications.",
             image: "/fda-certificate.png",
@@ -123,7 +123,7 @@ function Certificates() {
                     </h1>
 
                     <p>
-                        Our gloves are CE, US-FDA, ISO 13485:2016, and GMP
+                        Our gloves are CE, US-FDA, ISO 13485:2016, PPE, BIS and GMP
                         certified, ensuring world-class safety and protection.
                     </p>
 
