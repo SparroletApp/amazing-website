@@ -1,8 +1,10 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
 import "./career.css";
 import { useRouter } from "next/navigation";
+
 const careerOpenings = [
     {
         id: 1,
@@ -29,16 +31,14 @@ const careerOpenings = [
 ];
 
 function Career() {
+    const router = useRouter();
+
     const [showPopup, setShowPopup] = useState(false);
     const [selectedPosition, setSelectedPosition] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitMessage, setSubmitMessage] = useState("");
     const [submitError, setSubmitError] = useState(false);
-    const router = useRouter();
 
-    const viewCareerDetails = (jobId: number) => {
-        router.push(`/career/view?id=${jobId}`);
-    };
     const [formData, setFormData] = useState({
         fullName: "",
         phone: "",
@@ -46,6 +46,9 @@ function Career() {
         experience: "",
         message: "",
     });
+
+    const [resumeFile, setResumeFile] = useState<File | null>(null);
+    const [resumeInputKey, setResumeInputKey] = useState(0);
 
     useEffect(() => {
         document.body.style.overflow = showPopup ? "hidden" : "";
@@ -55,6 +58,10 @@ function Career() {
         };
     }, [showPopup]);
 
+    const viewCareerDetails = (jobId: number) => {
+        router.push(`/career/view?id=${jobId}`);
+    };
+
     const resetForm = () => {
         setFormData({
             fullName: "",
@@ -63,12 +70,16 @@ function Career() {
             experience: "",
             message: "",
         });
+
+        setResumeFile(null);
+        setResumeInputKey((previous) => previous + 1);
     };
 
     const openApplication = (position: string) => {
         setSelectedPosition(position);
         setSubmitMessage("");
         setSubmitError(false);
+        resetForm();
         setShowPopup(true);
     };
 
@@ -93,6 +104,51 @@ function Career() {
         }));
     };
 
+    const handleResumeChange = (
+        e: React.ChangeEvent<HTMLInputElement>
+    ) => {
+        const file = e.target.files?.[0];
+
+        if (!file) {
+            setResumeFile(null);
+            return;
+        }
+
+        const allowedTypes = [
+            "application/pdf",
+            "application/msword",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        ];
+
+        const allowedExtensions = [".pdf", ".doc", ".docx"];
+        const extension = file.name
+            .substring(file.name.lastIndexOf("."))
+            .toLowerCase();
+
+        if (
+            !allowedTypes.includes(file.type) &&
+            !allowedExtensions.includes(extension)
+        ) {
+            setSubmitError(true);
+            setSubmitMessage("Only PDF, DOC, and DOCX files are allowed.");
+            e.target.value = "";
+            setResumeFile(null);
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            setSubmitError(true);
+            setSubmitMessage("Resume file size must not exceed 5 MB.");
+            e.target.value = "";
+            setResumeFile(null);
+            return;
+        }
+
+        setSubmitMessage("");
+        setSubmitError(false);
+        setResumeFile(file);
+    };
+
     const handleSubmit = async (
         e: React.FormEvent<HTMLFormElement>
     ) => {
@@ -100,20 +156,30 @@ function Career() {
 
         if (isSubmitting) return;
 
+        if (!resumeFile) {
+            setSubmitError(true);
+            setSubmitMessage("Please upload your resume.");
+            return;
+        }
+
         setIsSubmitting(true);
         setSubmitMessage("");
         setSubmitError(false);
 
         try {
+            const formDataToSend = new FormData();
+
+            formDataToSend.append("fullName", formData.fullName);
+            formDataToSend.append("phone", formData.phone);
+            formDataToSend.append("email", formData.email);
+            formDataToSend.append("experience", formData.experience);
+            formDataToSend.append("message", formData.message);
+            formDataToSend.append("position", selectedPosition);
+            formDataToSend.append("resume", resumeFile);
+
             const response = await fetch("/api/send-email", {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    ...formData,
-                    position: selectedPosition,
-                }),
+                body: formDataToSend,
             });
 
             const result = await response.json();
@@ -132,6 +198,7 @@ function Career() {
             );
 
             resetForm();
+
             window.setTimeout(() => {
                 setShowPopup(false);
                 setSubmitMessage("");
@@ -152,14 +219,19 @@ function Career() {
         <section className="career">
             <div className="about-career-header">
                 <div className="container">
-
                     <div className="products-breadcrumb">
                         <span>Home</span>
                         <i className="bi bi-chevron-right"></i>
                         <span>Career</span>
                     </div>
+
                     <div className="products-eyebrow">GROW TOGETHER</div>
-                    <h1>Grow Your Career With a Trusted<br /> Industry Leader</h1>
+
+                    <h1>
+                        Grow Your Career With a Trusted
+                        <br /> Industry Leader
+                    </h1>
+
                     <p>
                         We're always looking for talented individuals to join
                         our growing team.
@@ -170,22 +242,6 @@ function Career() {
             </div>
 
             <div className="container career-container">
-                {/* <div className="career-intro">
-                    <span className="career-label">
-                       OPPORTUNITIES
-                    </span>
-
-                    <h2>
-                       Find the<span> Role </span>That Fits You Best
-                    </h2>
-
-                    <p>
-                        Build your career with us and be part of a team
-                        committed to quality, innovation, and making a
-                        difference in healthcare.
-                    </p>
-                </div> */}
-
                 <div className="career-results">
                     <div className="career-results-heading">
                         <div>
@@ -446,6 +502,43 @@ function Career() {
                                 </div>
                             </div>
 
+                            {/* Resume Upload */}
+                            <div className="career-form-group career-form-full">
+                                <label htmlFor="career-resume">
+                                    Upload Resume <span>*</span>
+                                </label>
+
+                                <div className="career-input-wrapper">
+                                    <i className="bi bi-file-earmark-pdf"></i>
+
+                                    <input
+                                        key={resumeInputKey}
+                                        type="file"
+                                        id="career-resume"
+                                        name="resume"
+                                        accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                                        onChange={handleResumeChange}
+                                        required
+                                        disabled={isSubmitting}
+                                    />
+                                </div>
+
+                                <small className="career-resume-hint">
+                                    Accepted formats: PDF, DOC, DOCX. Maximum
+                                    file size: 5 MB.
+                                </small>
+
+                                {resumeFile && (
+                                    <p className="career-resume-selected">
+                                        <i className="bi bi-file-earmark-check"></i>
+                                        {resumeFile.name}
+                                        <span>
+                                            ({(resumeFile.size / 1024 / 1024).toFixed(2)} MB)
+                                        </span>
+                                    </p>
+                                )}
+                            </div>
+
                             <div className="career-form-group career-form-full">
                                 <label htmlFor="career-message">
                                     Tell Us About Yourself
@@ -459,7 +552,7 @@ function Career() {
                                     value={formData.message}
                                     onChange={handleChange}
                                     maxLength={5000}
-                                ></textarea>
+                                />
                             </div>
 
                             <p className="career-form-note">
@@ -470,18 +563,20 @@ function Career() {
 
                             {submitMessage && (
                                 <div
-                                    className={`career-submit-message ${submitError
-                                        ? "career-submit-error"
-                                        : "career-submit-success"
-                                        }`}
+                                    className={`career-submit-message ${
+                                        submitError
+                                            ? "career-submit-error"
+                                            : "career-submit-success"
+                                    }`}
                                     role={submitError ? "alert" : "status"}
                                     aria-live="polite"
                                 >
                                     <i
-                                        className={`bi ${submitError
-                                            ? "bi-exclamation-circle"
-                                            : "bi-check-circle-fill"
-                                            }`}
+                                        className={`bi ${
+                                            submitError
+                                                ? "bi-exclamation-circle"
+                                                : "bi-check-circle-fill"
+                                        }`}
                                     ></i>
                                     <span>{submitMessage}</span>
                                 </div>
@@ -507,10 +602,11 @@ function Career() {
                                         : "Submit Application"}
 
                                     <i
-                                        className={`bi ${isSubmitting
-                                            ? "bi-arrow-repeat"
-                                            : "bi-arrow-right"
-                                            }`}
+                                        className={`bi ${
+                                            isSubmitting
+                                                ? "bi-arrow-repeat"
+                                                : "bi-arrow-right"
+                                        }`}
                                     ></i>
                                 </button>
                             </div>

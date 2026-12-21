@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import "./career-view.css";
-
+import "../career.css"
 const careerDetails = [
     {
         id: 1,
@@ -86,17 +86,14 @@ function CareerView() {
     const searchParams = useSearchParams();
 
     const jobId = Number(searchParams.get("id") || 1);
-
     const job = careerDetails.find((item) => item.id === jobId);
 
-    // Application popup states
     const [showPopup, setShowPopup] = useState(false);
     const [selectedPosition, setSelectedPosition] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitMessage, setSubmitMessage] = useState("");
     const [submitError, setSubmitError] = useState(false);
 
-    // Application form data
     const [formData, setFormData] = useState({
         fullName: "",
         phone: "",
@@ -105,7 +102,9 @@ function CareerView() {
         message: "",
     });
 
-    // Prevent background scrolling when popup is open
+    const [resumeFile, setResumeFile] = useState<File | null>(null);
+    const [resumeInputKey, setResumeInputKey] = useState(0);
+
     useEffect(() => {
         document.body.style.overflow = showPopup ? "hidden" : "";
 
@@ -114,7 +113,6 @@ function CareerView() {
         };
     }, [showPopup]);
 
-    // Reset form
     const resetForm = () => {
         setFormData({
             fullName: "",
@@ -123,19 +121,21 @@ function CareerView() {
             experience: "",
             message: "",
         });
+
+        setResumeFile(null);
+        setResumeInputKey((previous) => previous + 1);
     };
 
-    // Open application popup
     const openApplication = () => {
         if (!job) return;
 
         setSelectedPosition(job.title);
         setSubmitMessage("");
         setSubmitError(false);
+        resetForm();
         setShowPopup(true);
     };
 
-    // Close application popup
     const closeApplication = () => {
         if (isSubmitting) return;
 
@@ -144,7 +144,6 @@ function CareerView() {
         setSubmitError(false);
     };
 
-    // Handle form input changes
     const handleChange = (
         e: React.ChangeEvent<
             HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
@@ -158,7 +157,52 @@ function CareerView() {
         }));
     };
 
-    // Submit application
+    const handleResumeChange = (
+        e: React.ChangeEvent<HTMLInputElement>
+    ) => {
+        const file = e.target.files?.[0];
+
+        if (!file) {
+            setResumeFile(null);
+            return;
+        }
+
+        const allowedTypes = [
+            "application/pdf",
+            "application/msword",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        ];
+
+        const allowedExtensions = [".pdf", ".doc", ".docx"];
+
+        const extension = file.name
+            .substring(file.name.lastIndexOf("."))
+            .toLowerCase();
+
+        if (
+            !allowedTypes.includes(file.type) &&
+            !allowedExtensions.includes(extension)
+        ) {
+            setSubmitError(true);
+            setSubmitMessage("Only PDF, DOC, and DOCX files are allowed.");
+            e.target.value = "";
+            setResumeFile(null);
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            setSubmitError(true);
+            setSubmitMessage("Resume file size must not exceed 5 MB.");
+            e.target.value = "";
+            setResumeFile(null);
+            return;
+        }
+
+        setSubmitMessage("");
+        setSubmitError(false);
+        setResumeFile(file);
+    };
+
     const handleSubmit = async (
         e: React.FormEvent<HTMLFormElement>
     ) => {
@@ -166,20 +210,30 @@ function CareerView() {
 
         if (isSubmitting) return;
 
+        if (!resumeFile) {
+            setSubmitError(true);
+            setSubmitMessage("Please upload your resume.");
+            return;
+        }
+
         setIsSubmitting(true);
         setSubmitMessage("");
         setSubmitError(false);
 
         try {
+            const formDataToSend = new FormData();
+
+            formDataToSend.append("fullName", formData.fullName);
+            formDataToSend.append("phone", formData.phone);
+            formDataToSend.append("email", formData.email);
+            formDataToSend.append("experience", formData.experience);
+            formDataToSend.append("message", formData.message);
+            formDataToSend.append("position", selectedPosition);
+            formDataToSend.append("resume", resumeFile);
+
             const response = await fetch("/api/send-email", {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    ...formData,
-                    position: selectedPosition,
-                }),
+                body: formDataToSend,
             });
 
             const result = await response.json();
@@ -219,7 +273,6 @@ function CareerView() {
         }
     };
 
-    // Invalid job ID
     if (!job) {
         return (
             <section className="career-view-page">
@@ -243,10 +296,8 @@ function CareerView() {
 
     return (
         <main className="career-view-page">
-
             <div className="career-view-container container">
 
-                {/* Back Button */}
                 <button
                     type="button"
                     className="career-back-button"
@@ -256,9 +307,7 @@ function CareerView() {
                     Back to Careers
                 </button>
 
-                {/* Job Header */}
                 <header className="career-view-header">
-
                     <span className="career-view-eyebrow">
                         CAREER OPPORTUNITY
                     </span>
@@ -271,7 +320,6 @@ function CareerView() {
                     </p>
 
                     <div className="career-view-meta">
-
                         <span>
                             <i className="bi bi-building"></i>
                             {job.department}
@@ -291,15 +339,12 @@ function CareerView() {
                             <i className="bi bi-clock"></i>
                             {job.experience}
                         </span>
-
                     </div>
                 </header>
 
                 <section className="career-view-content">
 
-                    {/* Job Information */}
                     <div className="career-view-info-grid">
-
                         <div className="career-info-card">
                             <i className="bi bi-person-badge"></i>
 
@@ -326,77 +371,56 @@ function CareerView() {
                                 <strong>{job.experience}</strong>
                             </div>
                         </div>
-
                     </div>
 
-                    {/* Role Purpose */}
                     <section className="career-detail-section">
-
                         <h2>
                             <span className="career-section-icon">
                                 <i className="bi bi-bullseye"></i>
                             </span>
-
                             Role Purpose
                         </h2>
 
                         <p>{job.rolePurpose}</p>
-
                     </section>
 
-                    {/* Responsibilities */}
                     <section className="career-detail-section">
-
                         <h2>
                             <span className="career-section-icon">
                                 <i className="bi bi-list-check"></i>
                             </span>
-
                             Key Responsibilities
                         </h2>
 
                         <ul className="career-detail-list">
-
                             {job.responsibilities.map((item, index) => (
                                 <li key={index}>
                                     <i className="bi bi-check-circle-fill"></i>
-
                                     <span>{item}</span>
                                 </li>
                             ))}
-
                         </ul>
-
                     </section>
 
-                    {/* Candidate Profile */}
                     <section className="career-detail-section">
-
                         <h2>
                             <span className="career-section-icon">
                                 <i className="bi bi-person-check"></i>
                             </span>
-
                             Candidate Profile
                         </h2>
 
                         <ul className="career-detail-list">
-
                             {job.candidateProfile.map((item, index) => (
                                 <li key={index}>
                                     <i className="bi bi-check-circle-fill"></i>
-
                                     <span>{item}</span>
                                 </li>
                             ))}
-
                         </ul>
-
                     </section>
 
-                    {/* Apply Section */}
                     <div className="career-view-apply">
-
                         <div>
                             <h3>Interested in this position?</h3>
 
@@ -413,13 +437,10 @@ function CareerView() {
                             Apply Now
                             <i className="bi bi-arrow-right"></i>
                         </button>
-
                     </div>
-
                 </section>
             </div>
 
-            {/* Application Popup */}
             {showPopup && (
                 <div
                     className="career-modal-overlay"
@@ -429,17 +450,13 @@ function CareerView() {
                         }
                     }}
                 >
-
                     <div
                         className="career-modal"
                         role="dialog"
                         aria-modal="true"
                         aria-labelledby="career-modal-title"
                     >
-
-                        {/* Modal Header */}
                         <div className="career-modal-header">
-
                             <div>
                                 <span className="career-modal-label">
                                     CAREER ENQUIRY
@@ -464,24 +481,18 @@ function CareerView() {
                             >
                                 <i className="bi bi-x-lg"></i>
                             </button>
-
                         </div>
 
-                        {/* Application Form */}
                         <form
                             className="career-form"
                             onSubmit={handleSubmit}
                         >
-
-                            {/* Selected Position */}
                             <div className="career-form-group career-form-full">
-
                                 <label htmlFor="career-position">
                                     Position Applied For
                                 </label>
 
                                 <div className="career-input-wrapper career-position-input">
-
                                     <i className="bi bi-briefcase"></i>
 
                                     <input
@@ -490,21 +501,16 @@ function CareerView() {
                                         value={selectedPosition}
                                         readOnly
                                     />
-
                                 </div>
                             </div>
 
-                            {/* Name and Phone */}
                             <div className="career-form-row">
-
                                 <div className="career-form-group">
-
                                     <label htmlFor="career-full-name">
                                         Full Name <span>*</span>
                                     </label>
 
                                     <div className="career-input-wrapper">
-
                                         <i className="bi bi-person"></i>
 
                                         <input
@@ -518,18 +524,15 @@ function CareerView() {
                                             maxLength={100}
                                             required
                                         />
-
                                     </div>
                                 </div>
 
                                 <div className="career-form-group">
-
                                     <label htmlFor="career-phone">
                                         Phone Number <span>*</span>
                                     </label>
 
                                     <div className="career-input-wrapper">
-
                                         <i className="bi bi-telephone"></i>
 
                                         <input
@@ -545,23 +548,17 @@ function CareerView() {
                                             maxLength={20}
                                             required
                                         />
-
                                     </div>
                                 </div>
-
                             </div>
 
-                            {/* Email and Experience */}
                             <div className="career-form-row">
-
                                 <div className="career-form-group">
-
                                     <label htmlFor="career-email">
                                         Email Address <span>*</span>
                                     </label>
 
                                     <div className="career-input-wrapper">
-
                                         <i className="bi bi-envelope"></i>
 
                                         <input
@@ -575,18 +572,15 @@ function CareerView() {
                                             maxLength={254}
                                             required
                                         />
-
                                     </div>
                                 </div>
 
                                 <div className="career-form-group">
-
                                     <label htmlFor="career-experience">
                                         Years of Experience
                                     </label>
 
                                     <div className="career-input-wrapper">
-
                                         <i className="bi bi-person-workspace"></i>
 
                                         <select
@@ -618,17 +612,49 @@ function CareerView() {
                                             <option value="10+ Years">
                                                 10+ Years
                                             </option>
-
                                         </select>
-
                                     </div>
                                 </div>
-
                             </div>
 
-                            {/* Message */}
+                            {/* Resume Upload */}
                             <div className="career-form-group career-form-full">
+                                <label htmlFor="career-resume">
+                                    Upload Resume <span>*</span>
+                                </label>
 
+                                <div className="career-input-wrapper">
+                                    <i className="bi bi-file-earmark-pdf"></i>
+
+                                    <input
+                                        key={resumeInputKey}
+                                        type="file"
+                                        id="career-resume"
+                                        name="resume"
+                                        accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                                        onChange={handleResumeChange}
+                                        required
+                                        disabled={isSubmitting}
+                                    />
+                                </div>
+
+                                <small className="career-resume-hint">
+                                    Accepted formats: PDF, DOC, DOCX.
+                                    Maximum file size: 5 MB.
+                                </small>
+
+                                {resumeFile && (
+                                    <p className="career-resume-selected">
+                                        <i className="bi bi-file-earmark-check"></i>
+                                        {resumeFile.name}
+                                        <span>
+                                            ({(resumeFile.size / 1024 / 1024).toFixed(2)} MB)
+                                        </span>
+                                    </p>
+                                )}
+                            </div>
+
+                            <div className="career-form-group career-form-full">
                                 <label htmlFor="career-message">
                                     Tell Us About Yourself
                                 </label>
@@ -642,22 +668,16 @@ function CareerView() {
                                     onChange={handleChange}
                                     maxLength={5000}
                                 />
-
                             </div>
 
-                            {/* Privacy Note */}
                             <p className="career-form-note">
-
                                 <i className="bi bi-shield-check"></i>
 
                                 Your information will be used for recruitment
                                 purposes.
-
                             </p>
 
-                            {/* Success / Error Message */}
                             {submitMessage && (
-
                                 <div
                                     className={`career-submit-message ${
                                         submitError
@@ -667,7 +687,6 @@ function CareerView() {
                                     role={submitError ? "alert" : "status"}
                                     aria-live="polite"
                                 >
-
                                     <i
                                         className={`bi ${
                                             submitError
@@ -677,14 +696,10 @@ function CareerView() {
                                     ></i>
 
                                     <span>{submitMessage}</span>
-
                                 </div>
-
                             )}
 
-                            {/* Form Actions */}
                             <div className="career-form-actions">
-
                                 <button
                                     type="button"
                                     className="career-cancel-button"
@@ -699,7 +714,6 @@ function CareerView() {
                                     className="career-submit-button"
                                     disabled={isSubmitting}
                                 >
-
                                     {isSubmitting
                                         ? "Submitting..."
                                         : "Submit Application"}
@@ -711,18 +725,12 @@ function CareerView() {
                                                 : "bi-arrow-right"
                                         }`}
                                     ></i>
-
                                 </button>
-
                             </div>
-
                         </form>
-
                     </div>
-
                 </div>
             )}
-
         </main>
     );
 }
