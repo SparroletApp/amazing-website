@@ -100,8 +100,7 @@ function Products() {
                         <p className="products-hero-description">
                             Surgical / Gynaecological / Orthopaedic / Examination
                             — Manufactured with uncompromising barrier integrity,
-                            strict factory AQL, ISO 6.5 quality control, and CE /
-                            ISO certifications.
+                            strict factory AQL, ISO 6.5 quality control, andCE, ISO, GMP, FDA 510(k), CE 0598 certifications.
                         </p>
 
                         <div className="products-hero-bottom">

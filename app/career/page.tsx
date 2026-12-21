@@ -2,51 +2,29 @@
 
 import { useEffect, useState } from "react";
 import "./career.css";
-
+import { useRouter } from "next/navigation";
 const careerOpenings = [
     {
         id: 1,
-        title: "Quality Assurance Executive",
-        department: "Quality Control",
-        location: "On-site",
+        title: "Export Sales Manager",
+        department: "International Sales",
+        location: "Kochi",
         type: "Full-time",
-        experience: "1–3 Years",
+        experience: "4–8+ Years",
         description:
-            "Ensure product quality and compliance with industry standards through inspections, documentation, and quality checks.",
-        icon: "bi-shield-check",
+            "Drive international sales growth by developing overseas markets, appointing distributors, managing export clients, and expanding global business opportunities.",
+        icon: "bi-globe2",
     },
     {
         id: 2,
-        title: "Production Supervisor",
-        department: "Manufacturing",
-        location: "On-site",
+        title: "Territory Sales Officer (TSO)",
+        department: "Sales",
+        location: "Kochi, Kerala",
         type: "Full-time",
-        experience: "2–4 Years",
+        experience: "2–5 Years",
         description:
-            "Supervise daily production activities, coordinate with the production team, and maintain manufacturing efficiency.",
-        icon: "bi-gear",
-    },
-    {
-        id: 3,
-        title: "Sales & Marketing Executive",
-        department: "Sales & Marketing",
-        location: "On-site",
-        type: "Full-time",
-        experience: "1–3 Years",
-        description:
-            "Build customer relationships, identify new business opportunities, and support the growth of our product portfolio.",
-        icon: "bi-graph-up-arrow",
-    },
-    {
-        id: 4,
-        title: "Human Resources Executive",
-        department: "Human Resources",
-        location: "On-site",
-        type: "Full-time",
-        experience: "1–2 Years",
-        description:
-            "Support recruitment, employee engagement, onboarding, and other essential HR activities.",
-        icon: "bi-people",
+            "Develop hospital and diagnostic centre relationships, generate distributor sales, onboard new accounts, and grow business within the assigned territory.",
+        icon: "bi-geo-alt",
     },
 ];
 
@@ -56,7 +34,11 @@ function Career() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitMessage, setSubmitMessage] = useState("");
     const [submitError, setSubmitError] = useState(false);
+    const router = useRouter();
 
+    const viewCareerDetails = (jobId: number) => {
+        router.push(`/career/view?id=${jobId}`);
+    };
     const [formData, setFormData] = useState({
         fullName: "",
         phone: "",
@@ -257,11 +239,9 @@ function Career() {
                                 <button
                                     type="button"
                                     className="career-apply-button"
-                                    onClick={() =>
-                                        openApplication(job.title)
-                                    }
+                                    onClick={() => viewCareerDetails(job.id)}
                                 >
-                                    Apply Now
+                                    View Details
                                     <i className="bi bi-arrow-up-right"></i>
                                 </button>
                             </article>
@@ -491,16 +471,16 @@ function Career() {
                             {submitMessage && (
                                 <div
                                     className={`career-submit-message ${submitError
-                                            ? "career-submit-error"
-                                            : "career-submit-success"
+                                        ? "career-submit-error"
+                                        : "career-submit-success"
                                         }`}
                                     role={submitError ? "alert" : "status"}
                                     aria-live="polite"
                                 >
                                     <i
                                         className={`bi ${submitError
-                                                ? "bi-exclamation-circle"
-                                                : "bi-check-circle-fill"
+                                            ? "bi-exclamation-circle"
+                                            : "bi-check-circle-fill"
                                             }`}
                                     ></i>
                                     <span>{submitMessage}</span>
@@ -528,8 +508,8 @@ function Career() {
 
                                     <i
                                         className={`bi ${isSubmitting
-                                                ? "bi-arrow-repeat"
-                                                : "bi-arrow-right"
+                                            ? "bi-arrow-repeat"
+                                            : "bi-arrow-right"
                                             }`}
                                     ></i>
                                 </button>
