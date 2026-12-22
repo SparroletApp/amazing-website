@@ -23,7 +23,7 @@ function Certificates() {
 
     const certificates: Certificate[] = [
         {
-            icon: "bi-shield-shaded",
+            icon: "/logo6.webp",
             title: "CE 2460 Certification",
             description:
                 "Compliant with European Medical Device Regulation (MDR 2017/745) and EN 455 Parts 1, 2, 3, and 4 for freedom from holes and force at break.",
@@ -31,7 +31,7 @@ function Certificates() {
             pdf: "/ce-certificate.pdf",
         },
         {
-            icon: "bi-patch-check-fill",
+            icon: "/logo5.png",
             title: "ISO 13485:2016 Certified",
             description:
                 "Specific Quality Management System for Medical Devices governing manufacturing process control and bio-compatibility testing.",
@@ -39,7 +39,7 @@ function Certificates() {
             pdf: "/iso-certificate.pdf",
         },
         {
-            icon: "bi-award-fill",
+            icon: "/logo3.png",
             title: "US-FDA 510(k)",
             description:
                 "Cleared by the United States Food and Drug Administration for medical diagnostic and surgical applications.",
@@ -47,10 +47,26 @@ function Certificates() {
             pdf: "/fda-certificate.pdf",
         },
         {
-            icon: "bi-check-square-fill",
+            icon: "/logo4.png",
             title: "GMP Compliant",
             description:
                 "Good Manufacturing Practice compliance ensuring cleanroom standards, automated continuous online leaching, and AQL 1.0 testing.",
+            image: "/gmp-certificate.png",
+            pdf: "/gmp-certificate.pdf",
+        },
+        {
+            icon: "/logo1.webp",
+            title: "CE 0598",
+            description:
+                "Complies with applicable European safety. Ensures product quality, safety, and reliability as per European requirements",
+            image: "/gmp-certificate.png",
+            pdf: "/gmp-certificate.pdf",
+        },
+
+         {
+            icon: "/logo2.png",
+            title: "BIS",
+            description:"Complies with Indian quality. Ensures product durability, and conformity with applicable of Indian Standards requirements",
             image: "/gmp-certificate.png",
             pdf: "/gmp-certificate.pdf",
         },
@@ -141,10 +157,10 @@ function Certificates() {
                             <div className="certificate-card">
 
                                 <div className="certificate-icon">
-                                    <i
-                                        className={`bi ${certificate.icon}`}
-                                        aria-hidden="true"
-                                    ></i>
+                                    <img
+                                        src={certificate.icon}
+                                        alt={`${certificate.title} icon`}
+                                    />
                                 </div>
 
                                 <h3>{certificate.title}</h3>

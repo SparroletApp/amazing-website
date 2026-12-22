@@ -14,7 +14,7 @@ function Certifications(){
             <div className="green-cards">
                 <div className="green-card">
                     <div className="green-card-icon">
-                       <img src="/logo6.png"/>
+                       <img src="/logo6.webp"/>
                     </div>
                     <div className="green-card-content">
                         <h3>CE 2460</h3>
@@ -53,7 +53,7 @@ function Certifications(){
                 </div>
                  <div className="green-card">
                     <div className="green-card-icon">
-                        <img src="/logo1.png"/>
+                        <img src="/logo1.webp"/>
                     </div>
                     <div className="green-card-content">
                         <h3>CE 0598</h3>
